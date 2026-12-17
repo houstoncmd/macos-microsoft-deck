@@ -179,6 +179,17 @@ body.edit-active .manage-bar{display:flex}
   .tbl-wrap{overflow-x:auto}
   .tbl{min-width:640px}
 }
+
+/* ================= PRINT / PDF ================= */
+@page{ size: 20in 11.25in; margin: 0; }
+@media print{
+  html,body{background:#fff !important}
+  .topnav,#editBar,.hero,section.sec,.pres-controls{display:none !important}
+  #presOverlay{display:block !important;position:static !important;inset:auto !important;background:#fff !important}
+  #slideContainer{position:static !important;overflow:visible !important;height:auto !important}
+  .pres-slide{position:relative !important;display:flex !important;transform:none !important;left:auto !important;top:auto !important;width:1920px !important;height:1080px !important;overflow:hidden;page-break-after:always;break-after:page}
+  .pres-slide:last-of-type{page-break-after:auto;break-after:auto}
+}
 </style>
 </head>
 <body>
@@ -195,6 +206,7 @@ body.edit-active .manage-bar{display:flex}
   </div>
   <div class="nav-actions">
     <a class="btn btn-ghost" href="index.html" style="text-decoration:none">TH</a>
+    <button class="btn btn-ghost" onclick="printPdf()">📄 PDF</button>
     <button class="btn btn-ghost" onclick="toggleEditMode()">Edit Mode</button>
     <button class="btn btn-primary" onclick="enterPresentation()">▶ Presentation Mode</button>
   </div>
@@ -831,6 +843,11 @@ function exitPresentation(){
   overlay.classList.remove('active');
   document.body.style.overflow = '';
   try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){}
+}
+function printPdf(){
+  if (overlay.classList.contains('active')) exitPresentation();
+  document.body.style.overflow = '';
+  setTimeout(function(){ window.print(); }, 150);
 }
 document.addEventListener('keydown', e => {
   if (!overlay.classList.contains('active')) return;
